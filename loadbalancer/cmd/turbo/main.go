@@ -1,6 +1,7 @@
 package main
 
 import (
+	"net"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -29,14 +30,21 @@ func main() {
 
 	// scheduler := balancer.NewRoundRobin(backends)
 	// randomScheduler := balancer.NewRandom(backends)
-	leastScheduler := balancer.NewLeastConnection(backends)
+	// leastScheduler := balancer.NewLeastConnection(backends)
+	ipHashScheduler := balancer.NewIPHash(backends)
 
 	healthChecker := health.NewHealthCheck(backends)
 	go healthChecker.Start()
 
 	r := chi.NewRouter()
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		selected, ok := leastScheduler.NextBackend()
+		clientIp := r.RemoteAddr
+		host, _, err := net.SplitHostPort(clientIp)
+		if err != nil {
+			http.Error(w, "Client Server not reachable", 400)
+			return
+		}
+		selected, ok := ipHashScheduler.NextBackend(host)
 		if !ok {
 			http.Error(w, "Service Unavailable", http.StatusServiceUnavailable)
 			return
