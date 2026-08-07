@@ -25,9 +25,18 @@ func hash(ip string) uint32 {
 func (ip *IPHash) NextBackend(clientIP string) (*backend.Backend, bool) {
 	hashIP := hash(clientIP)
 	index := int(hashIP) % len(ip.backends)
+
 	selected := ip.backends[index]
 	if selected.IsAlive() {
 		return selected, true
+	} else {
+		for i := 0; i < len(ip.backends); i++ {
+			current := (index + i) % len(ip.backends)
+			selected := ip.backends[current]
+			if selected.IsAlive() {
+				return selected, true
+			}
+		}
 	}
 	return nil, false
 }
