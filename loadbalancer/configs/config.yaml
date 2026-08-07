@@ -1,0 +1,13 @@
+app_name: "turbo-octo-enigma"
+env: "dev"
+logger_level: "debug"
+
+http_server:
+  host: "localhost:2007"
+  timeout: "10s"
+  idle_timeout: "100s"
+
+backends:
+  - http://localhost:9001
+  - http://localhost:9002
+  - http://localhost:9003
