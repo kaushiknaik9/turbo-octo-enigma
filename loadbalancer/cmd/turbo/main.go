@@ -31,7 +31,8 @@ func main() {
 	// scheduler := balancer.NewRoundRobin(backends)
 	// randomScheduler := balancer.NewRandom(backends)
 	// leastScheduler := balancer.NewLeastConnection(backends)
-	ipHashScheduler := balancer.NewIPHash(backends)
+	// ipHashScheduler := balancer.NewIPHash(backends)
+	consistentHash := balancer.NewConsistentHash(backends)
 
 	healthChecker := health.NewHealthCheck(backends)
 	go healthChecker.Start()
@@ -44,7 +45,7 @@ func main() {
 			http.Error(w, "Client Server not reachable", 400)
 			return
 		}
-		selected, ok := ipHashScheduler.NextBackend(host)
+		selected, ok := consistentHash.NextBackend(host)
 		if !ok {
 			http.Error(w, "Service Unavailable", http.StatusServiceUnavailable)
 			return

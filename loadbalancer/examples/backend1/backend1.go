@@ -37,5 +37,7 @@ func main() {
 			"message": "Health Server 1",
 		})
 	})
+
 	http.ListenAndServe(":9001", r)
+
 }

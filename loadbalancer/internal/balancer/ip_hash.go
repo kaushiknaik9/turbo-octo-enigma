@@ -1,9 +1,8 @@
 package balancer
 
 import (
-	"hash/fnv"
-
 	"github.com/kaushiknaik9/turbo-octo-enigma/internal/backend"
+	"github.com/kaushiknaik9/turbo-octo-enigma/internal/hash"
 )
 
 type IPHash struct {
@@ -16,14 +15,8 @@ func NewIPHash(backends []*backend.Backend) *IPHash {
 	}
 }
 
-func hash(ip string) uint32 {
-	h := fnv.New32a()
-	h.Write([]byte(ip))
-	return h.Sum32()
-}
-
 func (ip *IPHash) NextBackend(clientIP string) (*backend.Backend, bool) {
-	hashIP := hash(clientIP)
+	hashIP := hash.Hash(clientIP)
 	index := int(hashIP) % len(ip.backends)
 
 	selected := ip.backends[index]
