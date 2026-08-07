@@ -28,14 +28,15 @@ func main() {
 	}
 
 	// scheduler := balancer.NewRoundRobin(backends)
-	randomScheduler := balancer.NewRandom(backends)
+	// randomScheduler := balancer.NewRandom(backends)
+	leastScheduler := balancer.NewLeastConnection(backends)
 
 	healthChecker := health.NewHealthCheck(backends)
 	go healthChecker.Start()
 
 	r := chi.NewRouter()
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		selected, ok := randomScheduler.NextBackend()
+		selected, ok := leastScheduler.NextBackend()
 		if !ok {
 			http.Error(w, "Service Unavailable", http.StatusServiceUnavailable)
 			return
