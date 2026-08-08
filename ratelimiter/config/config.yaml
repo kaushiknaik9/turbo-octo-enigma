@@ -1,0 +1,8 @@
+app_name: "turbo-octo-enigma-ratelimit"
+env: "dev"
+logger_level: "debug"
+
+http_server:
+  host: ":2010"
+  timeout: 10s
+  idle_timeout: 60s
