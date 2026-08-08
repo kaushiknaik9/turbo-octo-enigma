@@ -3,7 +3,6 @@ package main
 import (
 	"encoding/json"
 	"log"
-	"log/slog"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
@@ -14,11 +13,9 @@ import (
 
 func main() {
 	cfg := config.LoadConfig()
-	slog.Info(
-		cfg.AppName, cfg.Host, cfg.RateLimit,
-	)
 
-	l := limiter.NewFixedWindowLimiter(cfg.RateLimit.Limit, cfg.RateLimit.Window)
+	// l := limiter.NewFixedWindowLimiter(cfg.RateLimit.Limit, cfg.RateLimit.Window)
+	l := limiter.NewSlidingWindowLimiter(cfg.RateLimit.Limit, cfg.RateLimit.Window)
 
 	r := chi.NewRouter()
 
