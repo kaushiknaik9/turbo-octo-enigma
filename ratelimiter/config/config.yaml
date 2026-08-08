@@ -10,3 +10,5 @@ http_server:
 rate_limit:
   limit: 10
   window: 60s
+  capacity: 10
+  refil_rate: 1
