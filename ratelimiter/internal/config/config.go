@@ -16,8 +16,11 @@ type HttpServer struct {
 }
 
 type RateLimit struct {
-	Limit  int           `yaml:"limit"`
-	Window time.Duration `yaml:"window"`
+	Limit      int           `yaml:"limit"`
+	Window     time.Duration `yaml:"window"`
+	Capacity   float64       `yaml:"capacity"`
+	Refil_Rate float64       `yaml:"refil_rate"`
+	Leak_Rate  float64       `yaml:"leak_rate"`
 }
 
 type Config struct {
