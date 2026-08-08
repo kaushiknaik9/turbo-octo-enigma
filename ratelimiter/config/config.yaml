@@ -6,3 +6,7 @@ http_server:
   host: ":2010"
   timeout: 10s
   idle_timeout: 60s
+
+rate_limit:
+  limit: 10
+  window: 60s
