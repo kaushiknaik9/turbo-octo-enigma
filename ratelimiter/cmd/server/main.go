@@ -2,19 +2,28 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"log"
+	"log/slog"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/kaushiknaik9/turbo-octo-enigma/tree/main/ratelimiter/internal/config"
+	"github.com/kaushiknaik9/turbo-octo-enigma/tree/main/ratelimiter/internal/limiter"
+	"github.com/kaushiknaik9/turbo-octo-enigma/tree/main/ratelimiter/internal/middleware"
 )
 
 func main() {
 	cfg := config.LoadConfig()
-	fmt.Println(cfg.AppName)
+	slog.Info(
+		cfg.AppName, cfg.Host, cfg.RateLimit,
+	)
+
+	l := limiter.NewFixedWindowLimiter(cfg.RateLimit.Limit, cfg.RateLimit.Window)
 
 	r := chi.NewRouter()
+
+	r.Use(middleware.RateLimitMiddleware(l))
+
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
