@@ -40,20 +40,17 @@ func (Tl *TokenBucketLimiter) Allow(key string) bool {
 		}
 		return true
 	}
-	if exists {
-		elapsed := curr.Sub(state.LastRefil).Seconds()
-		newTokens := elapsed * Tl.RefillRate
-		state.tokens += newTokens
+	elapsed := curr.Sub(state.LastRefil).Seconds()
+	newTokens := elapsed * Tl.RefillRate
+	state.tokens += newTokens
 
-		if state.tokens > Tl.capacity {
-			state.tokens = Tl.capacity
-		}
-		if state.tokens < 1 {
-			return false
-		}
-		state.tokens--
-		state.LastRefil = curr
-		return true
+	if state.tokens > Tl.capacity {
+		state.tokens = Tl.capacity
 	}
-	return false
+	state.LastRefil = curr
+	if state.tokens < 1 {
+		return false
+	}
+	state.tokens--
+	return true
 }

@@ -16,7 +16,8 @@ func main() {
 
 	// l := limiter.NewFixedWindowLimiter(cfg.RateLimit.Limit, cfg.RateLimit.Window)
 	// l := limiter.NewSlidingWindowLimiter(cfg.RateLimit.Limit, cfg.RateLimit.Window)
-	l := limiter.NewTokenBucketLimiter(cfg.Capacity, cfg.Refil_Rate)
+	// l := limiter.NewTokenBucketLimiter(cfg.Capacity, cfg.Refil_Rate)
+	l := limiter.NewLeakyBucketLimiter(cfg.Capacity, cfg.Leak_Rate)
 
 	r := chi.NewRouter()
 
